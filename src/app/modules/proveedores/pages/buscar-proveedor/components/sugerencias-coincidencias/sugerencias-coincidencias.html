@@ -1,0 +1,15 @@
+<div *ngIf="visible" class="panel" role="listbox" aria-label="Sugerencias de búsqueda">
+  <button
+    type="button"
+    class="item"
+    *ngFor="let item of items"
+    (click)="onSeleccionar(item)"
+    role="option"
+  >
+    {{ item.razonSocial }}
+  </button>
+
+  <div *ngIf="items?.length === 0" class="vacio">
+    No se encontraron coincidencias
+  </div>
+</div>

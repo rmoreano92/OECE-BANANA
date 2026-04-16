@@ -1,0 +1,49 @@
+<div class="flex flex-col min-h-screen">
+
+
+  <div class="flex-grow flex flex-col p-5 overflow-x-hidden bg-[#F6F9FC]">
+    <router-outlet />
+  </div>
+  <os-pie-v2 />
+</div>
+
+<!-- <div class="flex flex-col min-h-screen">
+  @if (token()) {
+  <os-cabecera-v2
+    titulo="Sistema de Gestión de Usuarios"
+    iniciales="SGU"
+    [token]="token()"
+    [attr.id-usuario-cuenta]="idUsuarioCuenta()"
+    [attr.id-aplicacion]="idAplicacion()"
+  />
+  <os-menu-v2 [items]="items()" />
+  } @else {
+  <os-cabecera-logout titulo="Sistema de Gestión de Usuarios" iniciales="SGU" />
+  }
+  <div class="flex-grow flex flex-col p-5 overflow-x-hidden bg-white">
+    <router-outlet />
+  </div>
+
+  <os-pie-v2 />
+</div> -->
+
+<!-- <div class="flex flex-col min-h-screen">
+  @if (token()) {
+  <oece-cabecera
+    titulo="Sistema de Gestión de Compradores"
+    iniciales="SGC"
+    [token]="token()"
+    [attr.id-usuario-cuenta]="idUsuarioCuenta()"
+    [attr.id-aplicacion]="idAplicacion()"
+    (cerrarSesion)="cerrarSesionClick($event)"
+  />
+  <os-menu-v2 [items]="items()" />
+  } @else {
+  <oece-cabecera-logout titulo="Sistema de Gestión de Compradores" iniciales="SGC" />
+  }
+  <div class="flex-grow flex flex-col p-5 overflow-x-hidden bg-white">
+    <router-outlet />
+  </div>
+
+  <oece-pie />
+</div> -->

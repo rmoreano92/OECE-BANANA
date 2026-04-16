@@ -1,0 +1,393 @@
+<section class="w-full overflow-hidden rounded-xl">
+  <div
+    class="flex flex-col gap-4 rounded-t-xl border-b-2 border-[#d7a62b] bg-[#243f6b] px-5 py-4 md:flex-row md:items-center md:justify-between"
+  >
+    <h3 class="m-0 text-lg font-extrabold text-white">
+      Contratos Privados Declarados ante el RNP
+    </h3>
+
+    <div class="flex items-center justify-between gap-3 md:justify-end">
+      <span
+        class="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-[#eef3fa] px-3 py-1 text-[13px] font-extrabold text-[#42597e]"
+      >
+        {{ totalContratos }} Contrato(s)
+      </span>
+
+      <button
+        mat-icon-button
+        type="button"
+        (click)="toggleSection()"
+        [attr.aria-expanded]="!collapsed"
+        aria-label="Mostrar u ocultar sección"
+        class="text-white"
+      >
+        <mat-icon>{{ collapsed ? 'keyboard_arrow_down' : 'keyboard_arrow_up' }}</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div
+    *ngIf="!collapsed"
+    class="mt-2 rounded-xl border border-[#cfd6df] bg-white px-4 py-5 md:px-5"
+  >
+    <p class="mb-6 text-base text-[#7f8594]">
+      Experiencia adicional en contrataciones del sector privado
+    </p>
+
+    <div
+      *ngIf="showNote"
+      class="mb-6 flex flex-col gap-4 rounded-xl bg-[#fbf4e4] px-5 py-4 md:flex-row md:items-start md:justify-between"
+    >
+      <div class="flex items-start gap-3">
+        <span
+          class="flex h-7 w-7 min-w-7 items-center justify-center rounded-lg bg-[#f5e7bf] text-[#a97a00]"
+        >
+          <mat-icon class="!text-[18px]">warning</mat-icon>
+        </span>
+
+        <p class="m-0 text-[15px] leading-6 text-[#b17d08]">
+          <strong>Nota:</strong>
+          Los contratos privados declarados requieren documentación de respaldo
+          verificada. Cada contrato debe contar con constancia de prestación,
+          comprobantes y conformidades.
+        </p>
+      </div>
+
+      <button
+        mat-icon-button
+        type="button"
+        (click)="closeNote()"
+        aria-label="Cerrar nota"
+        class="self-end text-[#b17d08] md:self-start"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div
+      class="mb-7 flex flex-col gap-4 rounded-xl bg-[#edf1f6] px-4 py-3 lg:flex-row lg:items-center lg:justify-between"
+    >
+      <h4 class="m-0 text-[18px] font-extrabold leading-5 text-[#314f7d]">
+        Resultado de búsqueda
+      </h4>
+
+      <div class="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center">
+        <div class="flex flex-wrap gap-2">
+          <button mat-stroked-button type="button" (click)="exportPdf()">
+            <mat-icon>picture_as_pdf</mat-icon>
+            <span>PDF</span>
+          </button>
+
+          <button mat-stroked-button type="button" (click)="exportExcel()">
+            <mat-icon>table_view</mat-icon>
+            <span>XLS</span>
+          </button>
+        </div>
+
+        <mat-form-field appearance="outline" class="w-full lg:w-[280px]">
+          <mat-label>Búsqueda interna</mat-label>
+          <input
+            matInput
+            [value]="searchTerm"
+            (input)="onSearch($any($event.target).value)"
+          />
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[1080px] border-collapse">
+        <thead>
+          <tr>
+            <th class="bg-[#dfeaf1] px-3 py-4 text-left text-sm font-extrabold text-[#38547d]">
+              <button
+                type="button"
+                class="inline-flex items-center gap-2 bg-transparent font-extrabold text-[#38547d]"
+                [class.text-[#243f6b]]="sortColumn === 'nro'"
+                (click)="sortBy('nro')"
+              >
+                <span>N°</span>
+                <span class="inline-flex min-w-[10px] flex-col items-center justify-center leading-none">
+                  <mat-icon
+                    class="!h-3 !w-3 !text-[12px]"
+                    [class.text-[#243f6b]]="isSortActive('nro', 'asc')"
+                    [class.text-[#9aa8ba]]="!isSortActive('nro', 'asc')"
+                  >
+                    arrow_drop_up
+                  </mat-icon>
+                  <mat-icon
+                    class="!-mt-2 !h-3 !w-3 !text-[12px]"
+                    [class.text-[#243f6b]]="isSortActive('nro', 'desc')"
+                    [class.text-[#9aa8ba]]="!isSortActive('nro', 'desc')"
+                  >
+                    arrow_drop_down
+                  </mat-icon>
+                </span>
+              </button>
+            </th>
+
+            <th class="bg-[#dfeaf1] px-3 py-4 text-left text-sm font-extrabold text-[#38547d]">
+              <button
+                type="button"
+                class="inline-flex items-center gap-2 bg-transparent font-extrabold text-[#38547d]"
+                [class.text-[#243f6b]]="sortColumn === 'cliente'"
+                (click)="sortBy('cliente')"
+              >
+                <span>Cliente</span>
+                <span class="inline-flex min-w-[10px] flex-col items-center justify-center leading-none">
+                  <mat-icon
+                    class="!h-3 !w-3 !text-[12px]"
+                    [class.text-[#243f6b]]="isSortActive('cliente', 'asc')"
+                    [class.text-[#9aa8ba]]="!isSortActive('cliente', 'asc')"
+                  >
+                    arrow_drop_up
+                  </mat-icon>
+                  <mat-icon
+                    class="!-mt-2 !h-3 !w-3 !text-[12px]"
+                    [class.text-[#243f6b]]="isSortActive('cliente', 'desc')"
+                    [class.text-[#9aa8ba]]="!isSortActive('cliente', 'desc')"
+                  >
+                    arrow_drop_down
+                  </mat-icon>
+                </span>
+              </button>
+            </th>
+
+            <th class="bg-[#dfeaf1] px-3 py-4 text-left text-sm font-extrabold text-[#38547d]">
+              <button
+                type="button"
+                class="inline-flex items-center gap-2 bg-transparent font-extrabold text-[#38547d]"
+                [class.text-[#243f6b]]="sortColumn === 'objeto'"
+                (click)="sortBy('objeto')"
+              >
+                <span>Objeto</span>
+                <span class="inline-flex min-w-[10px] flex-col items-center justify-center leading-none">
+                  <mat-icon
+                    class="!h-3 !w-3 !text-[12px]"
+                    [class.text-[#243f6b]]="isSortActive('objeto', 'asc')"
+                    [class.text-[#9aa8ba]]="!isSortActive('objeto', 'asc')"
+                  >
+                    arrow_drop_up
+                  </mat-icon>
+                  <mat-icon
+                    class="!-mt-2 !h-3 !w-3 !text-[12px]"
+                    [class.text-[#243f6b]]="isSortActive('objeto', 'desc')"
+                    [class.text-[#9aa8ba]]="!isSortActive('objeto', 'desc')"
+                  >
+                    arrow_drop_down
+                  </mat-icon>
+                </span>
+              </button>
+            </th>
+
+            <th class="bg-[#dfeaf1] px-3 py-4 text-left text-sm font-extrabold text-[#38547d]">
+              <button
+                type="button"
+                class="inline-flex items-center gap-2 bg-transparent font-extrabold text-[#38547d]"
+                [class.text-[#243f6b]]="sortColumn === 'descripcion'"
+                (click)="sortBy('descripcion')"
+              >
+                <span>Descripción del Objeto</span>
+                <span class="inline-flex min-w-[10px] flex-col items-center justify-center leading-none">
+                  <mat-icon
+                    class="!h-3 !w-3 !text-[12px]"
+                    [class.text-[#243f6b]]="isSortActive('descripcion', 'asc')"
+                    [class.text-[#9aa8ba]]="!isSortActive('descripcion', 'asc')"
+                  >
+                    arrow_drop_up
+                  </mat-icon>
+                  <mat-icon
+                    class="!-mt-2 !h-3 !w-3 !text-[12px]"
+                    [class.text-[#243f6b]]="isSortActive('descripcion', 'desc')"
+                    [class.text-[#9aa8ba]]="!isSortActive('descripcion', 'desc')"
+                  >
+                    arrow_drop_down
+                  </mat-icon>
+                </span>
+              </button>
+            </th>
+
+            <th class="bg-[#dfeaf1] px-3 py-4 text-left text-sm font-extrabold text-[#38547d]">
+              <button
+                type="button"
+                class="inline-flex items-center gap-2 bg-transparent font-extrabold text-[#38547d]"
+                [class.text-[#243f6b]]="sortColumn === 'monto'"
+                (click)="sortBy('monto')"
+              >
+                <span>Monto</span>
+                <span class="inline-flex min-w-[10px] flex-col items-center justify-center leading-none">
+                  <mat-icon
+                    class="!h-3 !w-3 !text-[12px]"
+                    [class.text-[#243f6b]]="isSortActive('monto', 'asc')"
+                    [class.text-[#9aa8ba]]="!isSortActive('monto', 'asc')"
+                  >
+                    arrow_drop_up
+                  </mat-icon>
+                  <mat-icon
+                    class="!-mt-2 !h-3 !w-3 !text-[12px]"
+                    [class.text-[#243f6b]]="isSortActive('monto', 'desc')"
+                    [class.text-[#9aa8ba]]="!isSortActive('monto', 'desc')"
+                  >
+                    arrow_drop_down
+                  </mat-icon>
+                </span>
+              </button>
+            </th>
+
+            <th class="bg-[#dfeaf1] px-3 py-4 text-left text-sm font-extrabold text-[#38547d]">
+              <button
+                type="button"
+                class="inline-flex items-center gap-2 bg-transparent font-extrabold text-[#38547d]"
+                [class.text-[#243f6b]]="sortColumn === 'fechaSuscripcion'"
+                (click)="sortBy('fechaSuscripcion')"
+              >
+                <span>Fecha de Suscripción</span>
+                <span class="inline-flex min-w-[10px] flex-col items-center justify-center leading-none">
+                  <mat-icon
+                    class="!h-3 !w-3 !text-[12px]"
+                    [class.text-[#243f6b]]="isSortActive('fechaSuscripcion', 'asc')"
+                    [class.text-[#9aa8ba]]="!isSortActive('fechaSuscripcion', 'asc')"
+                  >
+                    arrow_drop_up
+                  </mat-icon>
+                  <mat-icon
+                    class="!-mt-2 !h-3 !w-3 !text-[12px]"
+                    [class.text-[#243f6b]]="isSortActive('fechaSuscripcion', 'desc')"
+                    [class.text-[#9aa8ba]]="!isSortActive('fechaSuscripcion', 'desc')"
+                  >
+                    arrow_drop_down
+                  </mat-icon>
+                </span>
+              </button>
+            </th>
+
+            <th class="bg-[#dfeaf1] px-3 py-4 text-left text-sm font-extrabold text-[#38547d]">
+              <button
+                type="button"
+                class="inline-flex items-center gap-2 bg-transparent font-extrabold text-[#38547d]"
+                [class.text-[#243f6b]]="sortColumn === 'duracion'"
+                (click)="sortBy('duracion')"
+              >
+                <span>Duración</span>
+                <span class="inline-flex min-w-[10px] flex-col items-center justify-center leading-none">
+                  <mat-icon
+                    class="!h-3 !w-3 !text-[12px]"
+                    [class.text-[#243f6b]]="isSortActive('duracion', 'asc')"
+                    [class.text-[#9aa8ba]]="!isSortActive('duracion', 'asc')"
+                  >
+                    arrow_drop_up
+                  </mat-icon>
+                  <mat-icon
+                    class="!-mt-2 !h-3 !w-3 !text-[12px]"
+                    [class.text-[#243f6b]]="isSortActive('duracion', 'desc')"
+                    [class.text-[#9aa8ba]]="!isSortActive('duracion', 'desc')"
+                  >
+                    arrow_drop_down
+                  </mat-icon>
+                </span>
+              </button>
+            </th>
+
+            <th class="bg-[#dfeaf1] px-3 py-4 text-center text-sm font-extrabold text-[#38547d]">
+              Acciones
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr
+            *ngFor="let contrato of paginatedContratos"
+            class="border-b border-[#dde3eb] bg-white"
+          >
+            <td class="w-14 px-3 py-4 align-middle text-[15px] font-bold text-[#454d59]">
+              {{ formatNro(contrato.idContrPriv) }}
+            </td>
+            <td class="px-3 py-4 align-middle text-[15px] text-[#4f5662]">
+              {{ contrato.nomCli }}
+            </td>
+            <td class="px-3 py-4 align-middle text-[15px] text-[#4f5662]">
+              {{ contrato.objeto }}
+            </td>
+            <td class="px-3 py-4 align-middle text-[15px] text-[#4f5662]">
+              {{ contrato.desObjeto }}
+            </td>
+            <td class="px-3 py-4 align-middle text-[15px] text-[#4f5662]">
+              {{ formatCurrency(contrato.monto) }}
+            </td>
+            <td class="px-3 py-4 align-middle text-[15px] text-[#4f5662]">
+              {{ formatFecha(contrato.fecSuscripcion) }}
+            </td>
+            <td class="px-3 py-4 align-middle text-[15px] text-[#4f5662]">
+              {{ contrato.duracion }}
+            </td>
+            <td class="w-[116px] px-3 py-4 text-center align-middle">
+              <button
+                mat-icon-button
+                type="button"
+                (click)="verDetalle(contrato)"
+                aria-label="Ver detalle del contrato"
+              >
+                <mat-icon>visibility</mat-icon>
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="paginatedContratos.length === 0">
+            <td colspan="8" class="px-4 py-6 text-center text-[15px] text-[#7b8190]">
+              No se encontraron contratos privados.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div
+      class="mt-4 flex flex-col gap-4 rounded-b-lg border-t border-[#dde3eb] bg-[#eef2f7] px-4 py-3 lg:flex-row lg:items-center lg:justify-between"
+    >
+      <div class="text-[15px] font-bold text-[#3f4652]">
+        Total de registros: {{ formatCount(filteredContratos.length) }}
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <mat-form-field appearance="outline" class="w-[190px]">
+          <mat-label>Registros por página</mat-label>
+          <mat-select
+            [value]="pageSize"
+            (selectionChange)="onPageSizeChange($event.value)"
+          >
+            <mat-option [value]="5">5</mat-option>
+            <mat-option [value]="10">10</mat-option>
+            <mat-option [value]="20">20</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <button
+          mat-icon-button
+          type="button"
+          (click)="prevPage()"
+          [disabled]="currentPage === 1"
+          aria-label="Página anterior"
+        >
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+
+        <span
+          class="inline-flex min-w-[32px] items-center justify-center rounded-md bg-[#2f4c7a] px-3 py-2 text-sm font-extrabold text-white"
+        >
+          {{ currentPage }}
+        </span>
+
+        <button
+          mat-icon-button
+          type="button"
+          (click)="nextPage()"
+          [disabled]="currentPage === totalPages"
+          aria-label="Página siguiente"
+        >
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

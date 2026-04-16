@@ -1,0 +1,14 @@
+.g-title{
+    padding: 8px 0;
+    margin: 16px 0;
+    position: relative;
+    &::after{
+        content: '';
+        display: block;
+        width: 150px;
+        height: 3px;
+        background-color: #E2A615;
+        position: absolute;
+        bottom: 0;
+    }
+}

@@ -1,0 +1,59 @@
+<article
+  class="card"
+  role="button"
+  tabindex="0"
+  (click)="verFicha.emit(proveedor)"
+  (keydown.enter)="verFicha.emit(proveedor)"
+>
+  <div class="header">
+    <div class="nombre">{{ proveedor.razonSocial }}</div>
+
+    <!-- Chip vigente solo para INSCRITO -->
+    <span *ngIf="proveedor.condicion === 'INSCRITO'" class="chip" [ngClass]="proveedor.vigente ? 'chip--vigente' : 'chip--no-vigente'">
+      <img *ngIf="proveedor.vigente" class="chip__icono" src="assets/images/vigente.svg" alt="" />
+      <img *ngIf="!proveedor.vigente" class="chip__icono" src="assets/images/novigente.svg" alt="" />
+      {{ proveedor.vigente ? 'Vigente' : 'No Vigente' }}
+    </span>
+  </div>
+
+  <!-- RUC o Código extranjero -->
+  <div class="ruc" *ngIf="proveedor.ruc !== '—'">RUC: {{ proveedor.ruc }}</div>
+  <div class="ruc" *ngIf="proveedor.ruc === '—' && proveedor.codExtranjeroNoDomiciliado">
+    Cód. Extranjero: {{ proveedor.codExtranjeroNoDomiciliado }}
+  </div>
+
+  <!-- Mensaje de advertencia (solo para SIN_INSCRIPCION_RNP y EXCEPTUADO) -->
+  <div class="alerta" [ngClass]="proveedor.condicion === 'EXCEPTUADO' ? 'alerta--exceptuado' : 'alerta--sin-rnp'"
+       *ngIf="proveedor.condicion !== 'INSCRITO' && proveedor.mensajeAlerta">
+    <img class="alerta__icono" src="assets/images/nocuenta.svg" alt="" />
+    <span>{{ proveedor.mensajeAlerta }}</span>
+  </div>
+
+  <div class="divisor"></div>
+
+  <div class="detalle">
+    <!-- Ubigeo (siempre) -->
+    <div class="fila">
+      <mat-icon>place</mat-icon>
+      <span>Ubigeo:&nbsp;{{ proveedor.ubigeo }}</span>
+    </div>
+
+    <!-- Con vigencia en (solo INSCRITO) -->
+    <div class="fila" *ngIf="proveedor.condicion === 'INSCRITO' && (proveedor.vigenciaEn?.length ?? 0) > 0">
+      <mat-icon>check_circle</mat-icon>
+      <span>
+        Con vigencia en:&nbsp;
+        <strong>{{ proveedor.vigenciaEn.join(', ') }}</strong>
+      </span>
+    </div>
+
+    <!-- Sin vigencia en (solo INSCRITO) -->
+    <div class="fila" *ngIf="proveedor.condicion === 'INSCRITO' && (proveedor.sinVigenciaEn?.length ?? 0) > 0">
+      <mat-icon>cancel</mat-icon>
+      <span>
+        Sin vigencia en:&nbsp;
+        <strong>{{ proveedor.sinVigenciaEn.join(', ') }}</strong>
+      </span>
+    </div>
+  </div>
+</article>

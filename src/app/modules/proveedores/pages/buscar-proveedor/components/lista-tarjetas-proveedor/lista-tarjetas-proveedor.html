@@ -1,0 +1,8 @@
+<section class="grid">
+  <app-tarjeta-proveedor
+    *ngFor="let prov of proveedores; trackBy: trackByProv"
+    [proveedor]="prov"
+    (verFicha)="onVerFicha($event)"
+  ></app-tarjeta-proveedor>
+</section>
+ 

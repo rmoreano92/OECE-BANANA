@@ -1,0 +1,30 @@
+.mat-mdc-dialog-panel {
+    .mat-mdc-dialog-container {
+        .aviso-modal-container {
+            .aviso-modal-header {
+                .mat-mdc-dialog-title{
+                    text-align: center;
+                    color: #0056AC !important;
+                    max-width: 100%;
+                    font-weight: 500;
+                }
+            }
+            .mat-mdc-dialog-content{
+                max-height: 555px;
+                p{
+                    font-size: 14px;
+                }
+                ul{
+                    li{
+                        font-size: 14px;
+                    }
+                }
+            }
+            .mat-mdc-dialog-actions{
+                justify-content: end;
+                background-color: #F4F8FB;
+                padding: 16px 24px;
+            }
+        }
+    }
+}

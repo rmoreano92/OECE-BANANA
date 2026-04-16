@@ -1,0 +1,60 @@
+@use '@angular/material' as mat;
+@use 'oece-ui/styles/fonts.scss';
+@use 'oece-ui/styles/material.scss';
+@use './../public/styles/main';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Badge flotante de reCAPTCHA (esquina inferior derecha) */
+.grecaptcha-badge {
+  visibility: visible !important;
+}
+
+:root {
+  --layout-gutter: 24px;
+}
+
+@media (min-width: 1400px) {
+  :root {
+    --layout-gutter: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --layout-gutter: 16px;
+  }
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+app-root {
+  display: block;
+  width: 100%;
+  min-height: 100%;
+}
+
+/* Fix: alinear verticalmente checkbox con su label */
+.mat-mdc-checkbox .mat-internal-form-field {
+  align-items: center !important;
+}
+
+.mat-mdc-checkbox .mdc-checkbox {
+  --mat-checkbox-state-layer-size: 18px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}

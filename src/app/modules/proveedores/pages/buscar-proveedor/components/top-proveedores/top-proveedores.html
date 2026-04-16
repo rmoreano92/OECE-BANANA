@@ -1,0 +1,42 @@
+<main class="contenedor">
+  <!-- Cabecera Top 100 -->
+  <div class="cabecera" *ngIf="proveedores.length > 0">
+    <div class="titulo-wrap">
+      <span class="barra">|</span>
+      <h2 class="titulo">{{ esBusqueda ? 'Proveedores encontrados (' + totalRegistros + ')' : 'Top 100 de Proveedores más buscados' }}</h2>
+    </div>
+
+    <app-exportar-excel-boton (clickBoton)="descargarExcel.emit()" />
+  </div>
+
+  <!-- Sin resultados -->
+  <div *ngIf="proveedores.length === 0" class="sin-resultados">
+    <img src="assets/images/noseencontro.png" alt="No se encontraron resultados" />
+    <p>No se encontraron resultados</p>
+  </div>
+
+  <!-- Lista de cards -->
+  <app-lista-tarjetas-proveedor
+    class="lista-flex"
+    *ngIf="proveedores.length > 0"
+    [proveedores]="proveedores"
+    (verFicha)="verFicha.emit($event)"
+  ></app-lista-tarjetas-proveedor>
+
+  <!-- Paginación -->
+  <app-paginacion
+    *ngIf="proveedores.length > 0"
+    [totalRegistros]="totalRegistros"
+    [totalTop]="totalTop"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    [totalPaginas]="totalPaginas"
+    [pageSizeOptions]="pageSizeOptions"
+    (pageSizeChange)="pageSizeChange.emit($event)"
+    (primera)="primera.emit()"
+    (anterior)="anterior.emit()"
+    (siguiente)="siguiente.emit()"
+    (ultima)="ultima.emit()"
+    (irAPagina)="irAPagina.emit($event)"
+  />
+</main>

@@ -1,0 +1,32 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-width: 123px;
+  height: 28px;
+  min-height: 28px;
+  gap: 4px;
+  white-space: nowrap;
+  border: 1px solid #294269;
+  background: #ffffff;
+  color: #294269;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 15px;
+  letter-spacing: 0;
+  vertical-align: middle;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #f3f4f6;
+  }
+}
+
+.icono {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}

@@ -1,0 +1,500 @@
+<div class="min-h-screen bg-[#F5F7FA]">
+  <app-encabezado-portal />
+
+  <div class="min-h-screen w-full px-2 pb-[18px] pt-2 text-[#42516b] [font-family:Arial,Helvetica,sans-serif] md:px-4 md:pb-4 md:pt-[10px] xl:px-6">
+    <div class="mx-auto w-full">
+      <div class="mb-[14px] flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex min-w-0 flex-col gap-[14px] sm:flex-row sm:items-center">
+          <button
+            type="button"
+            class="inline-flex h-[38px] w-[38px] items-center justify-center rounded-[8px] border border-[#a9b7c9] bg-white text-[20px] text-[#37527f] shadow-[0_1px_2px_rgba(16,24,40,0.06)]"
+            aria-label="Abrir navegación"
+          >
+            <i class="bi bi-three-dots-vertical" aria-hidden="true"></i>
+          </button>
+
+          <div class="flex flex-wrap items-center gap-[10px] text-[14px] text-[#4f5f74]">
+            <span class="inline-flex items-center justify-center text-[20px] text-[#3b5580]">
+              <i class="bi bi-house-door-fill" aria-hidden="true"></i>
+            </span>
+
+            <a
+              routerLink="/proveedores"
+              class="font-semibold text-[#3b5580] no-underline hover:underline"
+              aria-label="Volver a búsqueda de proveedores"
+            >
+              Búsqueda
+            </a>
+
+            <span class="inline-flex items-center justify-center text-[20px] text-[#66758c]">
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </span>
+
+            <span class="font-semibold text-[#374865]">
+              Ficha Única del Proveedor
+            </span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          routerLink="/proveedores"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-[8px] border border-[#94a6be] bg-white px-[18px] py-[11px] text-[14px] font-bold text-[#3b5580] lg:w-auto"
+        >
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          <span>Ir al Inicio</span>
+        </button>
+      </div>
+
+      <section class="mb-7 flex flex-col items-start gap-5 rounded-[12px] bg-white px-[18px] pb-[18px] pt-4 xl:flex-row xl:items-center xl:justify-between">
+        <div class="min-w-0">
+          <h1 class="m-0 text-[24px] font-extrabold text-[#2f4c7a] md:text-[28px]">
+            Ficha Única de Proveedores (FUP)
+          </h1>
+          <span class="mt-[6px] block h-1 w-[100px] rounded-full bg-[#e3b12d]"></span>
+        </div>
+
+        <div class="flex flex-wrap gap-3 xl:justify-end">
+          <button
+            type="button"
+            *ngFor="let action of actionButtons"
+            class="inline-flex items-center gap-[10px] rounded-[8px] border px-[18px] py-3 text-[14px] font-bold"
+            [ngClass]="
+              action.primary
+                ? 'border-[#2f4c7a] bg-[#2f4c7a] text-white'
+                : 'border-[#94a6be] bg-white text-[#35507d]'
+            "
+          >
+            <i
+              class="bi text-[18px] leading-none"
+              [ngClass]="action.icon"
+              aria-hidden="true"
+            ></i>
+            <span>{{ action.label }}</span>
+          </button>
+        </div>
+      </section>
+
+      <section
+        *ngIf="showAlert"
+        class="mb-[34px] flex flex-col gap-4 rounded-[10px] border border-[#cfe8d8] bg-[#dff1e5] px-[22px] py-[18px] shadow-[0_12px_24px_rgba(16,24,40,0.12)] md:flex-row md:items-start md:justify-between"
+      >
+        <div class="flex items-start gap-[14px]">
+          <span class="mt-[2px] inline-flex items-center justify-center text-[24px] leading-none text-[#1e7f5a]">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+          </span>
+
+          <div>
+            <h3 class="mb-[10px] mt-0 text-[21px] font-extrabold text-[#177354]">
+              Sin impedimento para contratar
+            </h3>
+            <p class="m-0 text-[16px] leading-[1.45] text-[#20755b]">
+              Sin impedimento para contratar con el Estado, según el artículo 30 y
+              en concordancia con el numeral 31.2 del artículo 31 de la Ley N°
+              32069 - Ley General de Contrataciones Públicas.
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="inline-flex items-center justify-center p-1 text-[18px] text-[#20755b]"
+          (click)="closeAlert()"
+          aria-label="Cerrar alerta"
+        >
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </section>
+
+      <section class="rounded-[14px] bg-white p-[18px] shadow-[0_8px_20px_rgba(16,24,40,0.08)] md:p-[26px]">
+        <div class="mb-5 flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
+          <div>
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-[8px] bg-[#efb118] text-[19px] leading-none text-white">
+                <i class="bi bi-file-earmark-text-fill" aria-hidden="true"></i>
+              </span>
+              <h2 class="m-0 text-[24px] font-extrabold text-[#2f4c7a] md:text-[28px]">
+                Datos Generales del Proveedor
+              </h2>
+            </div>
+
+            <p class="mt-2 text-[16px] text-[#66758c] md:ml-12">
+              Información básica y estado actual del proveedor
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-[6px] border border-[#9dacbf] bg-white px-[14px] py-2 text-[13px] font-bold text-[#4d6489]"
+            >
+              <i class="bi bi-gear" aria-hidden="true"></i>
+              <span>conformación Societaria</span>
+            </button>
+
+            <span class="inline-flex min-w-[72px] items-center justify-center rounded-full bg-[#4cb37a] px-[14px] py-[7px] text-[12px] font-bold text-white">
+              Vigente
+            </span>
+          </div>
+        </div>
+
+        <div class="rounded-[12px] border border-[#d7e2f4] bg-[#eef4fd] px-[18px] py-[14px]">
+          <div class="flex items-center gap-[10px] text-[16px] text-[#6a7588]">
+            <span class="inline-flex items-center justify-center text-[22px] leading-none">
+              <i class="bi bi-building" aria-hidden="true"></i>
+            </span>
+            <span class="font-bold">Nombre/Razón Social:</span>
+          </div>
+
+          <h3 class="mb-[14px] mt-3 text-[20px] font-extrabold text-[#495261]">
+            {{ proveedor?.razonSocial }}
+          </h3>
+
+          <div class="mb-[10px] flex flex-wrap items-center gap-[10px] last:mb-0">
+            <span class="min-w-[150px] text-[15px] text-[#616d80] max-md:w-full max-md:min-w-0">
+              Con vigencia en :
+            </span>
+
+            <span
+              class="inline-flex items-center justify-center rounded-full bg-[#dfe9b6] px-3 py-1 text-[11px] font-bold text-[#7f9443]"
+              *ngFor="let item of vigencias"
+            >
+              {{ item }}
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-[10px]">
+            <span class="min-w-[150px] text-[15px] text-[#616d80] max-md:w-full max-md:min-w-0">
+              Sin vigencia en :
+            </span>
+
+            <span
+              class="inline-flex items-center justify-center rounded-full bg-[#eaecef] px-3 py-1 text-[11px] font-bold text-[#9ca6b3]"
+              *ngFor="let item of sinVigencia"
+            >
+              {{ item }}
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-[18px] grid overflow-hidden rounded-[12px] border border-[#d7dce5] bg-white xl:grid-cols-[1.15fr_1.55fr_0.9fr]">
+          <div class="flex min-h-[86px] items-start gap-[14px] px-5 py-[18px] border-b border-[#d7dce5] xl:border-b-0 xl:border-r">
+            <div class="text-[24px] leading-none text-[#3e5884]">
+              <i class="bi bi-credit-card-2-front" aria-hidden="true"></i>
+            </div>
+
+            <div class="flex flex-1 flex-wrap gap-x-[34px] gap-y-4">
+              <div class="flex flex-col gap-[6px]">
+                <span class="text-[15px] font-bold text-[#707b8e]">RUC:</span>
+                <span class="text-[16px] leading-[1.35] text-[#495261]">
+                  {{ proveedor?.ruc }}
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-[6px]">
+                <span class="text-[15px] font-bold text-[#707b8e]">
+                  Tipo de Contribuyente:
+                </span>
+                <span class="text-[16px] leading-[1.35] text-[#495261]">
+                  {{ proveedor?.tipoContribuyente }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex min-h-[86px] items-start gap-[14px] px-5 py-[18px] border-b border-[#d7dce5] xl:border-b-0 xl:border-r">
+            <div class="text-[24px] leading-none text-[#3e5884]">
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+            </div>
+
+            <div class="flex-1">
+              <div class="flex flex-col gap-[6px]">
+                <span class="text-[15px] font-bold text-[#707b8e]">Ubigeo:</span>
+                <span class="text-[16px] leading-[1.35] text-[#495261]">
+                  Departamento: {{ proveedor?.ubigeo?.departamento }} - Provincia:
+                  {{ proveedor?.ubigeo?.provincia }} - Distrito:
+                  {{ proveedor?.ubigeo?.distrito }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex min-h-[86px] items-start gap-[14px] px-5 py-[18px]">
+            <div class="text-[24px] leading-none text-[#3e5884]">
+              <i class="bi bi-compass" aria-hidden="true"></i>
+            </div>
+
+            <div class="flex flex-1 flex-wrap gap-x-7 gap-y-4">
+              <div class="flex flex-col gap-[6px]">
+                <span class="text-[15px] font-bold text-[#707b8e]">Estado:</span>
+                <span class="text-[16px] leading-[1.35] text-[#495261]">
+                  {{ proveedor?.estado }}
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-[6px]">
+                <span class="text-[15px] font-bold text-[#707b8e]">Condición:</span>
+                <span class="text-[16px] leading-[1.35] text-[#495261]">
+                  {{ proveedor?.condicion }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="my-[18px] h-px bg-[#dfe3ea]"></div>
+
+        <div
+          class="grid gap-6"
+          [ngClass]="hasSello ? 'xl:grid-cols-2' : 'grid-cols-1'"
+        >
+          <article class="min-h-[220px] rounded-[12px] border border-[#d7dce5] bg-white p-[18px]">
+            <div class="mb-[18px] flex items-center gap-[10px]">
+              <span class="h-[22px] w-1 rounded-full bg-[#efb118]"></span>
+              <h3 class="m-0 text-[18px] font-extrabold text-[#405b8b]">
+                Información Adicional
+              </h3>
+            </div>
+
+            <div
+              class="max-h-[184px] overflow-y-auto pr-[10px]"
+              [ngClass]="!hasSello ? 'lg:grid lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.35fr)] lg:items-start lg:gap-x-12 lg:gap-y-4' : ''"
+            >
+              <div class="grid gap-x-[42px] gap-y-6 sm:grid-cols-2">
+                <div class="flex flex-col gap-[6px]">
+                  <span class="text-[16px] text-[#7b8494]">Teléfono:</span>
+                  <span class="text-[18px] font-medium text-[#4b648c]">
+                    {{ proveedor?.telefono }}
+                  </span>
+                </div>
+
+                <div class="flex flex-col gap-[6px]">
+                  <span class="text-[16px] text-[#7b8494]">Email:</span>
+                  <span class="break-all text-[18px] font-medium text-[#4b648c]">
+                    {{ proveedor?.email }}
+                  </span>
+                </div>
+
+                <div class="flex flex-col gap-[6px]">
+                  <span class="text-[16px] text-[#7b8494]">CMC:</span>
+                  <span class="text-[18px] font-medium text-[#4b648c]">
+                    {{ formatCurrency(proveedor?.montoCMC) }}
+                  </span>
+                </div>
+
+                <div class="flex flex-col gap-[6px]">
+                  <span class="text-[16px] text-[#7b8494]">CLC:</span>
+                  <span class="text-[18px] font-medium text-[#4b648c]">
+                    {{ formatCurrency(proveedor?.montoCLC) }}
+                  </span>
+                </div>
+              </div>
+
+              <div [ngClass]="!hasSello ? 'mt-[14px] lg:mt-0' : 'mt-[14px]'">
+                <span class="block text-[16px] text-[#7b8494]">Especialidades:</span>
+
+                <div class="mt-2 flex flex-col gap-2">
+                  @for (especialidad of especialidades; track $index) {
+                    <div class="break-words text-[16px] leading-[1.4] text-[#4b648c]">
+                      {{ especialidad }}
+                    </div>
+                  } @empty {
+                    <div class="text-[16px] leading-[1.4] text-[#4b648c]">
+                      Sin especialidades
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </article>
+
+          @if (hasSello) {
+            <article class="min-h-[220px] rounded-[12px] border border-[#d7dce5] bg-white p-[18px]">
+              <h3 class="mb-[18px] mt-0 text-[18px] font-extrabold text-[#405b8b]">
+                {{ proveedor?.sello?.titulo }}
+              </h3>
+
+              <div class="flex flex-col items-start gap-[18px] md:flex-row md:items-center md:justify-between">
+                <div class="text-[16px] leading-[1.35] text-[#767f8f]">
+                  <p class="mb-[14px] mt-0">
+                    {{ proveedor?.sello?.descripcion }}
+                  </p>
+                  <strong class="block text-[18px] text-[#6a6f78]">
+                    {{ proveedor?.sello?.actualizadoAl }}
+                  </strong>
+                </div>
+
+                <div class="flex h-[162px] w-[162px] shrink-0 items-center justify-center">
+                 <img
+                    [src]="'assets/images/' + proveedor?.sello?.logoUrl"
+                    alt="Empresa liderada por mujer"
+                    class="h-full w-full object-contain"
+                  />
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+
+   <div class="fup-extra-section">
+<app-contrato-privado-rnp [proveedorId]="proveedorId"></app-contrato-privado-rnp>
+</div>
+<div class="fup-extra-section">
+<app-procedimiento-seleccion [proveedorId]="proveedorId"></app-procedimiento-seleccion>
+</div>
+
+      <section class="mt-7 w-full">
+        <div class="inline-flex items-center rounded-[10px] border-b-4 border-[#efb118] bg-[#2f4c7a] px-[18px] py-[14px] text-[17px] font-extrabold text-white shadow-[0_0_0_6px_#dfe5ee]">
+          Trazabilidad de Información
+        </div>
+
+        <div class="mt-[18px] rounded-[12px] border border-[#cfd6df] bg-white px-[18px] py-[18px] md:px-[26px] md:pb-[28px] md:pt-[26px]">
+          <p class="mb-[26px] mt-0 text-[16px] text-[#828a98]">
+            Fuentes de datos y última actualización de información del RNP
+          </p>
+
+          <div
+            *ngIf="showTraceabilityAlert"
+            class="mb-7 flex flex-col gap-4 rounded-[14px] bg-[#eef4fd] px-5 py-[18px] md:flex-row md:items-start md:justify-between"
+          >
+            <div class="flex items-start gap-[14px]">
+              <span class="inline-flex h-7 min-w-7 items-center justify-center rounded-full text-[24px] leading-none text-[#556d93]">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+              </span>
+
+              <div class="min-w-0">
+                <p class="mb-2 mt-0 text-[16px] leading-[1.35] text-[#1764be] md:text-[18px]">
+                  <strong>Última actualización del RNP:</strong>
+                  10 de noviembre de 2025 a las 14:30 hrs
+                </p>
+
+                <p class="m-0 text-[15px] leading-[1.4] text-[#1764be] md:text-[17px]">
+                  La información se actualiza automáticamente mediante
+                  interoperabilidad con los sistemas oficiales del Estado Peruano
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="inline-flex items-center justify-center px-1 py-0.5 text-[18px] text-[#4d6489]"
+              (click)="closeTraceabilityAlert()"
+              aria-label="Cerrar alerta"
+            >
+              <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="grid gap-[26px] lg:grid-cols-2">
+            <article
+              class="flex flex-col gap-[18px] rounded-[18px] border border-[#d7dce5] bg-white px-[18px] pb-5 pt-[18px] lg:flex-row lg:items-start lg:justify-between"
+              *ngFor="let source of traceabilitySources"
+            >
+              <div class="flex min-w-0 flex-1 items-start gap-[14px]">
+                <div class="inline-flex h-[42px] min-w-[42px] items-center justify-center rounded-[12px] bg-[#dbe8fb] text-[20px] leading-none">
+                  <i
+                    class="bi text-[20px] leading-none text-[#556d93]"
+                    [ngClass]="source.icon"
+                    aria-hidden="true"
+                  ></i>
+                </div>
+
+                <div class="min-w-0">
+                  <h4 class="mb-1 mt-0 text-[18px] font-extrabold text-[#42597e]">
+                    {{ source.code }}
+                  </h4>
+
+                  <p class="mb-[6px] mt-0 text-[16px] text-[#777f8e]">
+                    {{ source.name }}
+                  </p>
+
+                  <p class="m-0 inline-flex items-center gap-[6px] text-[15px] text-[#7b8190]">
+                    <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+                    <span>Última actualización: {{ source.updatedAt }}</span>
+                  </p>
+                </div>
+              </div>
+
+              <span class="inline-flex items-center justify-center self-start rounded-full bg-[#d8f3de] px-3 py-1.5 text-[13px] font-extrabold text-[#1e9a47]">
+                Actualizado
+              </span>
+            </article>
+          </div>
+        </div>
+
+        <div class="my-5 h-px bg-[#dfe3ea]"></div>
+
+        <div class="rounded-[12px] border border-[#cfd6df] bg-white px-[18px] py-[18px] md:px-[26px] md:pb-[28px] md:pt-[26px]">
+          <div class="grid gap-4 xl:grid-cols-3">
+            <article class="min-h-[190px] rounded-[8px] border border-[#d7dce5] bg-white px-[18px] py-5">
+              <div class="mb-[18px] flex items-start gap-[10px]">
+                <span class="mt-[2px] min-h-[34px] w-1 min-w-1 rounded-full bg-[#efb118]"></span>
+                <h3 class="m-0 text-[18px] font-extrabold leading-[1.2] text-[#39414f]">
+                  Proveedores sancionados por organismos internacionales para
+                  contratar con el estado
+                </h3>
+              </div>
+
+              <ul class="m-0 list-disc pl-[18px] text-[16px] leading-[1.45] text-[#525965]">
+                <li>
+                  Listado del Banco Mundial de empresas e individuos no elegibles
+                </li>
+                <li>
+                  Listado del BID de empresas y personas sancionadas
+                </li>
+              </ul>
+            </article>
+
+            <article class="min-h-[190px] rounded-[8px] border border-[#d7dce5] bg-white px-[18px] py-5">
+              <div class="mb-[18px] flex items-start gap-[10px]">
+                <span class="mt-[2px] min-h-[34px] w-1 min-w-1 rounded-full bg-[#efb118]"></span>
+                <h3 class="m-0 text-[18px] font-extrabold leading-[1.2] text-[#39414f]">
+                  Proveedores inhabilitados por mandato judicial
+                </h3>
+              </div>
+
+              <ul class="m-0 list-disc pl-[18px] text-[16px] leading-[1.45] text-[#525965]">
+                <li>Relación de inhabilitados por mandato judicial</li>
+              </ul>
+            </article>
+
+            <article class="min-h-[190px] rounded-[8px] border border-[#d7dce5] bg-white px-[18px] py-5">
+              <div class="mb-[18px] flex items-start gap-[10px]">
+                <span class="mt-[2px] min-h-[34px] w-1 min-w-1 rounded-full bg-[#efb118]"></span>
+                <h3 class="m-0 text-[18px] font-extrabold leading-[1.2] text-[#39414f]">
+                  ¿Necesita actualizar la información de la Ficha Única del
+                  Proveedor (FUP)?
+                </h3>
+              </div>
+
+              <p class="m-0 text-[16px] leading-[1.4] text-[#525965]">
+                En caso el proveedor requiera actualizar su denominación o razón
+                social, domicilio y/o conformación jurídica, debe realizar la
+                actualización de información legal, de acuerdo a la
+                <a
+                  href="#"
+                  class="font-medium text-[#1764be] no-underline hover:underline"
+                >
+                  Directiva N° 001-2025-OEC-CD
+                </a>
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <button
+        type="button"
+        class="fixed bottom-6 right-6 z-20 inline-flex h-[58px] w-[58px] flex-col items-center justify-center rounded-full bg-[#16a4bc] text-white shadow-[0_8px_20px_rgba(0,0,0,0.18)] max-sm:bottom-4 max-sm:right-4 max-sm:h-[54px] max-sm:w-[54px]"
+        (click)="scrollToTop()"
+        aria-label="Subir"
+      >
+        <span class="mt-[-2px] text-[22px] leading-none">
+          <i class="bi bi-chevron-up" aria-hidden="true"></i>
+        </span>
+        <span class="mt-[2px] text-[11px] leading-none">Subir</span>
+      </button>
+    </div>
+  </div>
+</div>

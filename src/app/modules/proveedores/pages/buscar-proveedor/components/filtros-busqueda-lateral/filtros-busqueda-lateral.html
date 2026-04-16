@@ -1,0 +1,103 @@
+
+<div class="contenedor">
+  <div class="filtro-container">
+
+        <div class="filtro-header">
+          <h3 class="filtro-title">Filtrar búsqueda</h3>
+
+          <button mat-button type="button" class="filtro-link" (click)="limpiarTodo()">
+            Limpiar todo
+          </button>
+        </div>
+
+        <!-- ✅ IMPORTANTE: envolver todo en formGroup -->
+        <form [formGroup]="form">
+          <!-- RADIOS -->
+          <mat-radio-group formControlName="estadoProveedor" class="radio-col">
+            <mat-radio-button value="VIGENTES">Vigentes</mat-radio-button>
+            <mat-radio-button value="NO_VIGENTES">No vigentes</mat-radio-button>
+            <mat-radio-button value="SIN_SANCION_VIGENTE">Sin sanción vigente</mat-radio-button>
+            <mat-radio-button value="CON_SANCION_VIGENTE">Con sanción vigente</mat-radio-button>
+            <mat-radio-button value="VIGENTES_SIN_SANCION">Vigentes y sin sanción vigente</mat-radio-button>
+            <mat-radio-button value="VIGENTES_CON_SANCION">Vigentes y con sanción vigente</mat-radio-button>
+          </mat-radio-group>
+
+          <mat-divider class="sep"></mat-divider>
+
+          <!-- UBIGEO -->
+          <div class="seccion">
+            <div class="seccion-header">
+              <span>Ubigeo</span>
+              <mat-icon>expand_less</mat-icon>
+            </div>
+
+            <div class="seccion-body">
+              <!-- Departamento -->
+              <div class="campo">
+                <div class="campo-label">Departamento</div>
+                <mat-form-field appearance="outline" class="full">
+                  <mat-select formControlName="departamento" placeholder="Seleccionar">
+                    <mat-option *ngIf="loadingDep()" disabled>Cargando...</mat-option>
+                    <mat-option *ngFor="let d of departamentos()" [value]="d.cod">
+                      {{ d.nombre }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <!-- Provincia -->
+              <div class="campo">
+                <div class="campo-label">Provincia</div>
+                <mat-form-field appearance="outline" class="full">
+                  <mat-select
+                    formControlName="provincia"
+                    placeholder="Seleccionar"
+                    [disabled]="!form.get('departamento')?.value || loadingProv()"
+                  >
+                    <mat-option *ngIf="loadingProv()" disabled>Cargando...</mat-option>
+                    <mat-option *ngFor="let p of provincias()" [value]="p.cod">
+                      {{ p.nombre }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <!-- Distrito -->
+              <div class="campo">
+                <div class="campo-label">Distrito</div>
+                <mat-form-field appearance="outline" class="full">
+                  <mat-select
+                    formControlName="distrito"
+                    placeholder="Seleccionar"
+                    [disabled]="!form.get('provincia')?.value || loadingDist()"
+                  >
+                    <mat-option *ngIf="loadingDist()" disabled>Cargando...</mat-option>
+                    <mat-option *ngFor="let di of distritos()" [value]="di.cod">
+                      {{ di.nombre }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+            </div>
+          </div>
+
+          <mat-divider class="sep"></mat-divider>
+
+          <!-- TIPO DE REGISTRO -->
+          <div class="seccion">
+            <div class="seccion-header">
+              <span>Tipo de registro</span>
+              <mat-icon>expand_less</mat-icon>
+            </div>
+
+            <div class="seccion-body check-col">
+              <mat-checkbox formControlName="bienes">Bienes</mat-checkbox>
+              <mat-checkbox formControlName="servicios">Servicios</mat-checkbox>
+              <mat-checkbox formControlName="ejecutorObra">Ejecutor de Obra</mat-checkbox>
+              <mat-checkbox formControlName="consultorObra">Consultor de Obra</mat-checkbox>
+            </div>
+          </div>
+        </form>
+
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<div class="paginacion">
+  <div class="info">
+    <span>Total de registros: </span>
+    <span class="negrita">{{ totalRegistrosDisplay }}</span>
+    <span> de {{ totalTop }}</span>
+  </div>
+
+  <div class="controles">
+    <div class="page-size">
+      <span>Registros por p&aacute;gina</span>
+
+      <select
+        class="select"
+        [value]="pageSize"
+        (change)="onChangePageSize($any($event.target).value)"
+      >
+        <option *ngFor="let opt of pageSizeOptions" [value]="opt">{{ opt }}</option>
+      </select>
+    </div>
+
+    <div class="botones">
+      <button type="button" class="btn-nav" (click)="primera.emit()" [disabled]="enPrimeraPagina" aria-label="Primera p&aacute;gina">
+        |&lt;
+      </button>
+
+      <button type="button" class="btn-nav" (click)="anterior.emit()" [disabled]="enPrimeraPagina" aria-label="P&aacute;gina anterior">
+        &lt;
+      </button>
+
+      <ng-container *ngFor="let p of paginasVisibles">
+        <span *ngIf="p === '...'" class="ellipsis">...</span>
+        <button
+          *ngIf="p !== '...'"
+          type="button"
+          class="btn-pagina"
+          [class.activa]="p === pageIndex + 1"
+          (click)="onClickPagina(+p)"
+        >
+          {{ p }}
+        </button>
+      </ng-container>
+
+      <button type="button" class="btn-nav" (click)="siguiente.emit()" [disabled]="enUltimaPagina" aria-label="P&aacute;gina siguiente">
+        &gt;
+      </button>
+
+      <button type="button" class="btn-nav" (click)="ultima.emit()" [disabled]="enUltimaPagina" aria-label="&Uacute;ltima p&aacute;gina">
+        &gt;|
+      </button>
+    </div>
+  </div>
+</div>

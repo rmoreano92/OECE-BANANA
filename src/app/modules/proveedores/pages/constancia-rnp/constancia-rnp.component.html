@@ -1,0 +1,77 @@
+<div class="page">
+  <div class="paper">
+    <div class="header">
+      <div class="brand">
+        <div class="logo">OECE</div>
+        <div class="brand-text">
+          <div class="brand-title">
+            Organismo Especializado para las Contrataciones Publicas Eficientes
+          </div>
+        </div>
+      </div>
+
+      <div class="ruc">
+        <div class="ruc-label">RUC N°</div>
+        <div class="ruc-value">{{ ruc() }}</div>
+      </div>
+    </div>
+
+    <div class="title-block">
+      <h1 class="title">{{ tituloPrincipal() }}</h1>
+
+      <div class="subtitle-red">
+        <div class="line">{{ subtituloRojo1() }}</div>
+        <div class="line">{{ subtituloRojo2() }}</div>
+      </div>
+
+      <div class="name">{{ nombre() }}</div>
+      <div class="address">
+        <span class="muted">Domiciliado en:</span>
+        <span class="addr">{{ domicilio() }}</span>
+        <span class="muted"> {{ domicilioNota() }}</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-intro">
+        Se encuentra con inscripcion vigente en los siguientes registros:
+      </div>
+
+      <div class="records">
+        @for (reg of registros(); track reg.titulo) {
+          <div class="record">
+            <div class="record-left">
+              <div class="record-title">{{ reg.titulo }}</div>
+              <div class="record-sub">Vigencia</div>
+            </div>
+
+            <div class="record-right">
+              <div class="record-value">
+                <span class="colon">:</span>
+                <span>Desde {{ reg.vigenciaDesde }}</span>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="print-date">
+        <span class="muted">FECHA IMPRESION:</span> {{ fechaImpresion() }}
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="note-title">Nota:</div>
+      <div class="note-text">
+        Para mayor informacion, la Entidad debera verificar el estado de vigencia de la
+        inscripcion del proveedor a traves del siguiente enlace:
+        <button class="link" type="button" (click)="onVerificar()">Verificar Inscripcion</button>.
+      </div>
+    </div>
+
+    <div class="actions no-print">
+      <button class="btn" type="button" (click)="onRetornar()">Retornar</button>
+      <button class="btn primary" type="button" (click)="onImprimir()">Imprimir</button>
+    </div>
+  </div>
+</div>

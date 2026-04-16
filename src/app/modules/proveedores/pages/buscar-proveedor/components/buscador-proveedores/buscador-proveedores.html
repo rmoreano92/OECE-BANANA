@@ -1,0 +1,57 @@
+<section class="hero">
+  <div class="contenedor">
+    <!-- Icono -->
+    <div class="icono">
+      <img src="assets/images/find.svg" alt="Buscar" />
+    </div>
+
+    <!-- Títulos -->
+    <h1 class="titulo">Búsqueda de la Ficha Única del Proveedor</h1>
+    <p class="subtitulo">Realiza la búsqueda de los proveedores del estado y accede a su ficha única</p>
+
+    <!-- Buscador -->
+    <form class="buscador" [formGroup]="form" (ngSubmit)="buscar.emit()">
+      <div class="input-wrapper" #inputWrapper>
+     <input
+          type="text"
+          formControlName="textoBusqueda"
+          placeholder="Busca por nombre, razón social, RUC, código extranjero no domiciliado"
+          autocomplete="off"
+          spellcheck="false"
+          (input)="inputCambio.emit()"
+        />
+
+
+        <!-- Limpiar -->
+        <button
+           type="button"
+          class="btn-icon"
+          (click)="onLimpiarClick()"
+          [disabled]="!textoBusqueda"
+          aria-label="Eliminar texto"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+
+        <!-- Buscar -->
+        <button type="submit" class="btn-buscar" aria-label="Buscar">
+          <mat-icon>search</mat-icon>
+        </button>
+      </div>
+
+      <!-- Sugerencias (coincidencias) -->
+      <app-sugerencias-coincidencias
+        [visible]="mostrarSugerencias"
+        [items]="sugerencias"
+        (seleccionar)="seleccionarSugerencia.emit($event)"
+      />
+
+      <div class="acciones">
+        <span class="hint">Busca por nombre, razón social, RUC o código de extranjero no domiciliado</span>
+        <button type="button" class="link" (click)="abrirBusquedaRecomendada.emit()">
+          Búsqueda recomendada
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,87 @@
+<!-- Barra colapsada (siempre en flujo normal) -->
+<div class="cuentanos-wrapper">
+  <button type="button" class="barra" (click)="toggle()">
+    <mat-icon class="barra-icono">info_outline</mat-icon>
+    <span class="barra-texto">¿Hay algo que mejorar en esta página?</span>
+    <mat-icon class="barra-flecha">{{ abierto() ? 'expand_more' : 'expand_less' }}</mat-icon>
+  </button>
+</div>
+
+<!-- Panel flotante (fixed, encima de todo) -->
+<div class="panel-overlay" *ngIf="abierto()">
+  <div class="panel">
+    <div class="panel-header">
+      <h3 class="panel-titulo">Cuéntanos el problema</h3>
+      <button type="button" class="btn-cerrar" (click)="cerrar()" aria-label="Cerrar">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="enviar()" class="panel-body">
+      <!-- Opciones de problema -->
+      <div class="opciones">
+        <label
+          *ngFor="let opcion of opciones"
+          class="opcion"
+          [class.opcion--selected]="form.get('problema')?.value === opcion"
+        >
+          <input type="radio" formControlName="problema" [value]="opcion" />
+          <span class="radio-circle"></span>
+          <span class="opcion-texto">{{ opcion }}</span>
+        </label>
+      </div>
+
+      <!-- Email -->
+      <div class="campo">
+        <label class="campo-label">Email <span class="requerido">*</span></label>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="Ingrese su email"
+          class="campo-input"
+          [class.campo-input--error]="form.get('email')?.invalid && form.get('email')?.touched"
+        />
+        <span class="campo-error" *ngIf="form.get('email')?.touched && form.get('email')?.hasError('required')">
+          El email es obligatorio.
+        </span>
+        <span class="campo-error" *ngIf="form.get('email')?.touched && form.get('email')?.hasError('email') && !form.get('email')?.hasError('required')">
+          Ingrese un email válido.
+        </span>
+      </div>
+
+      <!-- Observación -->
+      <div class="campo">
+        <label class="campo-label">Observación</label>
+        <textarea
+          formControlName="observacion"
+          placeholder="Ingrese una observación"
+          class="campo-textarea"
+          maxlength="500"
+          rows="3"
+        ></textarea>
+        <span class="contador">{{ observacionLength }}/500</span>
+      </div>
+
+      <!-- reCAPTCHA -->
+      <div class="recaptcha-wrapper">
+        <div #recaptchaContainer></div>
+      </div>
+
+      <!-- Enviar -->
+      <button
+        type="submit"
+        class="btn-enviar"
+        [disabled]="enviando() || !captchaToken()"
+      >
+        {{ enviado() ? 'Enviado' : 'Enviar' }}
+      </button>
+    </form>
+
+    <!-- Barra dentro del panel flotante -->
+    <button type="button" class="barra barra--en-panel" (click)="toggle()">
+      <mat-icon class="barra-icono">info_outline</mat-icon>
+      <span class="barra-texto">¿Hay algo que mejorar en esta página?</span>
+      <mat-icon class="barra-flecha">expand_more</mat-icon>
+    </button>
+  </div>
+</div>

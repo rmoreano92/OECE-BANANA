@@ -1,0 +1,114 @@
+[
+  {
+    "proveedorId": 101,
+    "proveedorUuid": "PROV-001",
+    "razonSocial": "DISTRIBUIDORA ANDINA S.R.L.",
+    "ruc": "20100000101",
+    "vigente": true,
+    "ubigeo": { "departamento": "Lima", "provincia": "Lima", "distrito": "Miraflores" },
+    "vigenciaEn": ["Bienes", "Servicios"],
+    "sinVigenciaEn": ["Ejecutor de Obra"]
+  },
+  {
+    "proveedorId": 102,
+    "proveedorUuid": "PROV-002",
+    "razonSocial": "COMERCIAL SAN MARTIN SAC",
+    "ruc": "20100000102",
+    "vigente": true,
+    "ubigeo": { "departamento": "Lima", "provincia": "Callao", "distrito": "Bellavista" },
+    "vigenciaEn": ["Bienes"],
+    "sinVigenciaEn": ["Servicios", "Ejecutor de Obra"]
+  },
+  {
+    "proveedorId": 103,
+    "proveedorUuid": "PROV-003",
+    "razonSocial": "SERVICIOS GENERALES EL NORTE EIRL",
+    "ruc": "20100000103",
+    "vigente": false,
+    "ubigeo": { "departamento": "La Libertad", "provincia": "Trujillo", "distrito": "Victor Larco" },
+    "vigenciaEn": [],
+    "sinVigenciaEn": ["Bienes", "Servicios", "Ejecutor de Obra"]
+  },
+  {
+    "proveedorId": 104,
+    "proveedorUuid": "PROV-004",
+    "razonSocial": "INVERSIONES PACIFICO SAC",
+    "ruc": "20100000104",
+    "vigente": true,
+    "ubigeo": { "departamento": "Arequipa", "provincia": "Arequipa", "distrito": "Cercado" },
+    "vigenciaEn": ["Servicios"],
+    "sinVigenciaEn": ["Bienes", "Ejecutor de Obra"]
+  },
+  {
+    "proveedorId": 105,
+    "proveedorUuid": "PROV-005",
+    "razonSocial": "TECNOLOGIA GLOBAL PERU SAC",
+    "ruc": "20100000105",
+    "vigente": true,
+    "ubigeo": { "departamento": "Lima", "provincia": "Lima", "distrito": "San Isidro" },
+    "vigenciaEn": ["Servicios"],
+    "sinVigenciaEn": ["Bienes", "Ejecutor de Obra"]
+  },
+  {
+    "proveedorId": 106,
+    "proveedorUuid": "PROV-006",
+    "razonSocial": "LOGISTICA Y TRANSPORTES SUR SAC",
+    "ruc": "20100000106",
+    "vigente": false,
+    "ubigeo": { "departamento": "Cusco", "provincia": "Cusco", "distrito": "Wanchaq" },
+    "vigenciaEn": [],
+    "sinVigenciaEn": ["Servicios", "Bienes", "Ejecutor de Obra"]
+  },
+  {
+    "proveedorId": 107,
+    "proveedorUuid": "PROV-007",
+    "razonSocial": "CONSTRUCCIONES DEL PACIFICO SAC",
+    "ruc": "20100000107",
+    "vigente": true,
+    "ubigeo": { "departamento": "Piura", "provincia": "Piura", "distrito": "Castilla" },
+    "vigenciaEn": ["Ejecutor de Obra"],
+    "sinVigenciaEn": ["Bienes", "Servicios"]
+  },
+  {
+    "proveedorId": 108,
+    "proveedorUuid": "PROV-008",
+    "razonSocial": "AGROEXPORTACIONES DEL SUR SAC",
+    "ruc": "20100000108",
+    "vigente": true,
+    "ubigeo": { "departamento": "Ica", "provincia": "Ica", "distrito": "Parcona" },
+    "vigenciaEn": ["Bienes"],
+    "sinVigenciaEn": ["Servicios", "Ejecutor de Obra"]
+  },
+  {
+    "proveedorId": 109,
+    "proveedorUuid": "PROV-009",
+    "razonSocial": "SERVICIOS MEDICOS INTEGRALES SAC",
+    "ruc": "20100000109",
+    "vigente": false,
+    "ubigeo": { "departamento": "Lambayeque", "provincia": "Chiclayo", "distrito": "La Victoria" },
+    "vigenciaEn": [],
+    "sinVigenciaEn": ["Servicios", "Bienes", "Ejecutor de Obra"]
+  },
+  {
+    "proveedorId": 110,
+    "proveedorUuid": "PROV-010",
+    "razonSocial": "CONSULTORIA EMPRESARIAL ANDES SAC",
+    "ruc": "20100000110",
+    "vigente": true,
+    "ubigeo": { "departamento": "Junin", "provincia": "Huancayo", "distrito": "El Tambo" },
+    "vigenciaEn": ["Servicios"],
+    "sinVigenciaEn": ["Bienes", "Ejecutor de Obra"]
+  },
+
+
+  {
+    "proveedorId": 120,
+    "proveedorUuid": "PROV-020",
+    "razonSocial": "CONSULTORA TECNOLOGICA INNOVA SAC",
+    "ruc": "20100000120",
+    "vigente": true,
+    "ubigeo": { "departamento": "Lima", "provincia": "Lima", "distrito": "La Molina" },
+    "vigenciaEn": ["Servicios", "Bienes"],
+    "sinVigenciaEn": ["Ejecutor de Obra"]
+  }
+]

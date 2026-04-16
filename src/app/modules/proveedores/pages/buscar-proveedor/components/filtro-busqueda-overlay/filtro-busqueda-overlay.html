@@ -1,0 +1,73 @@
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOpen]="abierto"
+  [cdkConnectedOverlayOrigin]="origin"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  [cdkConnectedOverlayBackdropClass]="'overlay-backdrop'"
+  [cdkConnectedOverlayScrollStrategy]="scrollStrategy"
+  (backdropClick)="cerrar()"
+>
+  <div class="overlay-panel" [formGroup]="form">
+    <!-- Col 1: Favoritos -->
+    <section class="col">
+      <h4>Favoritos</h4>
+
+      <mat-radio-group formControlName="favoritos">
+        <mat-radio-button *ngFor="let fav of favoritosCatalogo" [value]="fav.value">
+          {{ fav.label }}
+        </mat-radio-button>
+      </mat-radio-group>
+
+      
+    </section>
+
+    <!-- Col 2: Tipo de registro -->
+<section class="col" formGroupName="tipoRegistro">
+  <h4>Tipo de registro</h4>
+  <mat-checkbox
+    *ngFor="let t of tipoRegistroCatalogo"
+    [formControlName]="t.key"
+    [disabled]="t.disabled ?? false"
+
+  >
+    {{ t.label }}
+  </mat-checkbox>
+</section>
+
+    <!-- Col 3: Especialidad (conectado al TS) -->
+    <section class="col">
+      <h4>Especialidad</h4>
+
+      <mat-checkbox
+        *ngFor="let e of especialidadesCatalogo"
+        [checked]="hasEspecialidad(e.value)"
+        [disabled]="e.disabled || especialidadesDisabled"
+        (change)="toggleEspecialidad(e.value, $event.checked)"
+      >
+        {{ e.label }}
+      </mat-checkbox>
+    </section>
+
+    <!-- Col 4: Categoría (conectado al TS) -->
+    <section class="col">
+      <h4>Categoría</h4>
+
+      <mat-checkbox
+        *ngFor="let c of categoriasCatalogo"
+        [checked]="hasCategoria(c)"
+        [disabled]="categoriasDisabled"
+        (change)="toggleCategoria(c, $event.checked)"
+      >
+        {{ c }}
+      </mat-checkbox>
+    </section>
+
+    <!-- Acciones -->
+    <div class="overlay-acciones">
+      <button mat-button type="button" class="btn-limpiar" (click)="onLimpiar()">Limpiar</button>
+      <button mat-raised-button color="primary" type="button" class="btn-aplicar" (click)="onAplicar()">Aplicar</button>
+    </div>
+  </div>
+
+</ng-template>
